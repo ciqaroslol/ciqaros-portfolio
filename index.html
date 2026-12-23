@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ciqaros | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090a0e;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 9%;
+    background: #090a0e;
+    border-bottom: 1px solid #202127;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #ff923e;
+    letter-spacing: 2px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #aaa;
+    margin-left: 22px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff923e;
+}
+
+/* HERO */
+
+section {
+    padding: 90px 9%;
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.profile-img {
+    width: 155px;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ff923e;
+    margin-bottom: 27px;
+    box-shadow: 0 0 35px #ff923e30;
+}
+
+.tag {
+    color: #ff923e;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(43px, 7vw, 76px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: #ff923e;
+}
+
+.hero p {
+    color: #999;
+    max-width: 590px;
+    margin-top: 23px;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff923e;
+    color: #111;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #ffb477;
+    transform: translateY(-3px);
+}
+
+/* HEADINGS */
+
+.section-title {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #929292;
+    margin-bottom: 35px;
+    max-width: 650px;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.stat {
+    background: #13151b;
+    border: 1px solid #262831;
+    border-radius: 9px;
+    padding: 25px;
+}
+
+.stat h2 {
+    color: #ff923e;
+    font-size: 35px;
+}
+
+.stat p {
+    color: #999;
+    font-size: 14px;
+}
+
+/* EXPERIENCE */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #13151b;
+    border: 1px solid #292b34;
+    padding: 27px;
+    border-radius: 9px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: #ff923e;
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #999;
+    font-size: 14px;
+}
+
+.role {
+    color: #ff923e;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.featured {
+    border-color: #a75c2c;
+    background: linear-gradient(145deg, #281a12, #13151b);
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    background: #13151b;
+    border: 1px solid #30323b;
+    padding: 12px 19px;
+    border-radius: 5px;
+    color: #ddd;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.skill:hover {
+    border-color: #ff923e;
+    color: #ff923e;
+}
+
+/* ACHIEVEMENT */
+
+.achievement {
+    background: #17130f;
+    border: 1px solid #704324;
+    border-radius: 10px;
+    padding: 35px;
+}
+
+.achievement h3 {
+    color: #ff923e;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.achievement p {
+    color: #aaa;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    background: #111319;
+}
+
+.contact p {
+    color: #999;
+    margin-top: 12px;
+}
+
+.discord {
+    color: #ff923e;
+    font-weight: bold;
+    margin-top: 18px;
+    font-size: 18px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #666;
+    border-top: 1px solid #25262c;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin-left: 9px;
+        font-size: 11px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .stats,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    h1 {
+        font-size: 46px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">CIQAROS.</div>
+
+    <div>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <img
+        src="ciqaros.png"
+        alt="CIQAROS Avatar"
+        class="profile-img"
+    >
+
+    <div class="tag">MINECRAFT NETWORK PROFESSIONAL</div>
+
+    <h1>
+        I'm <span>CIQAROS.</span><br>
+        Building Networks.<br>
+        Creating Growth.
+    </h1>
+
+    <p>
+        Minecraft Network Director, Manager, Developer and
+        Marketing Manager. Experienced in network management,
+        development, administration and community growth.
+    </p>
+
+    <a href="#experience" class="btn">
+        Explore My Experience →
+    </a>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="tag">01 / ABOUT ME</div>
+
+    <h2 class="section-title">
+        Beyond Just Minecraft.
+    </h2>
+
+    <p class="subtitle">
+        I'm CIQAROS, a Minecraft network professional with
+        experience in management, development, marketing
+        and administration. I focus on building organized
+        communities, developing systems and helping
+        Minecraft networks grow.
+    </p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2>5</h2>
+            <p>Server Experiences</p>
+        </div>
+
+        <div class="stat">
+            <h2>3</h2>
+            <p>Leadership / Management Roles</p>
+        </div>
+
+        <div class="stat">
+            <h2>20+</h2>
+            <p>KothSMP Playerbase Achievement</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+    <div class="tag">02 / EXPERIENCE</div>
+
+    <h2 class="section-title">
+        My Experience.
+    </h2>
+
+    <p class="subtitle">
+        The Minecraft networks I've contributed to.
+    </p>
+
+    <div class="grid">
+
+        <div class="card featured">
+
+            <div class="role">
+                DIRECTOR + MARKETING MANAGER
+            </div>
+
+            <h3>KothSMP</h3>
+
+            <p>
+                500+ Discord Members · 20+ In-game Players
+            </p>
+
+            <p style="margin-top:15px">
+                Successfully helped grow the server to
+                a 20+ concurrent playerbase within just
+                two weeks through marketing efforts.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="role">MANAGER</div>
+
+            <h3>ShopSurvival</h3>
+
+            <p>
+                1,500+ Discord Members · 100+ Players
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="role">MANAGER</div>
+
+            <h3>FloatMC</h3>
+
+            <p>
+                500+ Discord Members · 50+ Players
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="role">JUNIOR ADMINISTRATOR</div>
+
+            <h3>CookieMC</h3>
+
+            <p>
+                600+ Discord Members · 20 Players
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="role">JUNIOR MODERATOR</div>
+
+            <h3>MinePlay</h3>
+
+            <p>
+                400+ Discord Members · 30+ Players
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+
+    <div class="tag">03 / ACHIEVEMENTS</div>
+
+    <h2 class="section-title">
+        Results That Matter.
+    </h2>
+
+    <p class="subtitle">
+        A highlight from my professional experience.
+    </p>
+
+    <div class="achievement">
+
+        <h3>KothSMP — Community Growth</h3>
+
+        <p>
+            Helped KothSMP achieve a 20+ concurrent
+            in-game playerbase within two weeks,
+            alongside growing its Discord community
+            to 500+ members.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="tag">04 / EXPERTISE</div>
+
+    <h2 class="section-title">
+        What I Do.
+    </h2>
+
+    <p class="subtitle">
+        My areas of development and professional work.
+    </p>
+
+    <div class="skills">
+
+        <div class="skill">Minecraft Plugin Development</div>
+        <div class="skill">Skript Development</div>
+        <div class="skill">Discord Bot Development</div>
+        <div class="skill">Web Development</div>
+        <div class="skill">Minecraft Development</div>
+        <div class="skill">Server Configuration</div>
+        <div class="skill">Network Management</div>
+        <div class="skill">Staff Management</div>
+        <div class="skill">Marketing & Promotion</div>
+        <div class="skill">Community Management</div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+    <div class="tag">05 / CONTACT</div>
+
+    <h2 class="section-title">
+        Let's Work Together.
+    </h2>
+
+    <p>
+        Have a project, network or development opportunity?
+        Feel free to contact me.
+    </p>
+
+    <div class="discord">
+        Discord: @andrew.lol
+    </div>
+
+    <a
+        href="https://discord.com/"
+        target="_blank"
+        class="btn"
+    >
+        Open Discord
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 CIQAROS. All Rights Reserved.
+
+</footer>
+
+</body>
+</html
